@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
+import 'interval_plan_list_screen.dart';
 import 'template_screen.dart';
 import 'exercise_catalog_screen.dart';
 import 'stats_screen.dart';
@@ -28,6 +29,7 @@ class _MainScaffoldState extends State<MainScaffold> {
     super.initState();
     _screens = [
       HomeScreen(onDataChanged: _onWorkoutDataChanged),
+      const IntervalPlanListScreen(),
       const TemplateScreen(),
       const ExerciseCatalogScreen(),
       StatsScreen(key: statsScreenKey),
@@ -51,6 +53,11 @@ class _MainScaffoldState extends State<MainScaffold> {
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: '主页',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.playlist_play_outlined),
+            selectedIcon: Icon(Icons.playlist_play),
+            label: '计划',
           ),
           NavigationDestination(
             icon: Icon(Icons.fitness_center_outlined),
